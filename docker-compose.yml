@@ -44,7 +44,9 @@ services:
       - "9000:9000"
       - "9001:9001"
     volumes:
-      - minio_data:/data
+      # bitnami/minio читает данные из /bitnami/minio/data — маунт в /data
+      # молча даёт ПУСТОЙ бакет (грабля №149, найдено 2026-11-30)
+      - minio_data:/bitnami/minio/data
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
       interval: 5s

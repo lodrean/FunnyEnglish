@@ -43,7 +43,9 @@ services:
     # НЕ пробрасываем порты наружу; публичный доступ к файлам — через S3_PUBLIC_URL
     # (reverse-proxy/CDN перед MinIO либо внешний S3)
     volumes:
-      - minio_data:/data
+      # bitnami/minio читает данные из /bitnami/minio/data — маунт в /data
+      # молча даёт ПУСТОЙ бакет (грабля №149, найдено 2026-11-30)
+      - minio_data:/bitnami/minio/data
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
       interval: 5s
@@ -61,7 +63,7 @@ services:
       MINIO_ROOT_USER: ${S3_ACCESS_KEY}
       MINIO_ROOT_PASSWORD: ${S3_SECRET_KEY}
       S3_BUCKET: ${S3_BUCKET:-sotospeak}
-    HOME: /tmp   # mc пишет ~/.mc — контейнер работает под uid 1001 (bitnami)
+      HOME: /tmp   # mc пишет ~/.mc — контейнер работает под uid 1001 (bitnami)
     entrypoint: ["/bin/sh", "/init.sh"]
     volumes:
       - ./docker/minio-init.sh:/init.sh:ro

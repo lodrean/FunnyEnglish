@@ -13,3 +13,8 @@ services:
     ports: !reset []
   admin:
     ports: !override ["3201:80"]
+    volumes:
+      # WASM-бандл раздаётся из хостового каталога (наполняется
+      # `./gradlew :composeApp:deployStagingWasm`, bd FunnyEnglish-7jj):
+      # переживает recreate, обновление — без рестарта контейнера
+      - ./docker/staging-wasm-dist:/usr/share/nginx/html/wasm

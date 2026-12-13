@@ -89,3 +89,18 @@ tasks.register<Exec>("serveWasm") {
     workingDir("build/wasm-dist")
     commandLine("python", "-m", "http.server", "8085")
 }
+
+// Staging-приёмка: бандл раздаётся nginx'ом admin-контейнера через bind-mount
+// docker/staging-wasm-dist (bd FunnyEnglish-7jj). Контейнеру достаточно
+// пересоздать один раз; обновление содержимого — просто повторный запуск этой
+// таски, nginx отдаёт смонтированный каталог без рестарта. Раньше бандл жил
+// docker cp'ем внутри файловой системы контейнера и терялся при любом
+// --force-recreate.
+tasks.register<Sync>("deployStagingWasm") {
+    group = "wasm"
+    description = "Sync build/wasm-dist into docker/staging-wasm-dist (staging nginx bind-mount)"
+    dependsOn("buildWasmDist")
+
+    from(layout.buildDirectory.dir("wasm-dist"))
+    into(rootProject.layout.projectDirectory.dir("docker/staging-wasm-dist"))
+}

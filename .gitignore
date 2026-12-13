@@ -129,3 +129,7 @@ videos/
 /*.log
 kimi-export-*.md
 temp_*.js
+
+# Staging WASM-бандл (bind-mount admin-контейнера, наполняется
+# :composeApp:deployStagingWasm — bd FunnyEnglish-7jj)
+/docker/staging-wasm-dist/

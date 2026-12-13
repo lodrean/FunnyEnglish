@@ -133,3 +133,6 @@ temp_*.js
 # Staging WASM-бандл (bind-mount admin-контейнера, наполняется
 # :composeApp:deployStagingWasm — bd FunnyEnglish-7jj)
 /docker/staging-wasm-dist/
+
+# MTTR-снапшоты (scripts/mttr-snapshot, bd FunnyEnglish-kyw)
+/.mttr/

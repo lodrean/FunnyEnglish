@@ -1,0 +1,23 @@
+#!/usr/bin/env sh
+# bd FunnyEnglish-kyw (Harness Т6, вариант «а»): предрановый снапшот рабочего дерева.
+# Запускать ПЕРЕД рискованным прогоном агента (гейты, массовые правки).
+# HEAD, ветки, stash и РЕАЛЬНЫЙ git-индекс не трогаются; ignored-файлы (build/,
+# local.properties) сохраняются.
+#
+# ВНИМАНИЕ: restore удаляет untracked-файлы, появившиеся ПОСЛЕ снапшота
+# (git clean -fd) — дерево на время прогона нельзя делить с другой сессией.
+# .mttr/ в .gitignore — сам каталог снапшота при чистке не удаляется.
+#
+# Снапшот строится во ВРЕМЕННОМ индексе (.mttr/tmp-index): рецепт из q40 с
+# `GIT_INDEX_FILE= git add -A` писал в РЕАЛЬНЫЙ индекс и застёживал весь мир
+# (поймано 2026-12-13, 160 файлов в чужой коммит) — так нельзя.
+set -e
+mkdir -p .mttr
+export GIT_INDEX_FILE=.mttr/tmp-index
+git read-tree HEAD
+git add -A
+git write-tree > .mttr/good.tree
+unset GIT_INDEX_FILE
+rm -f .mttr/tmp-index
+git write-tree > .mttr/index.tree
+echo "mttr-snapshot: good=$(cat .mttr/good.tree) index=$(cat .mttr/index.tree) (реальный индекс не тронут)"

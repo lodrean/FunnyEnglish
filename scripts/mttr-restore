@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+# bd FunnyEnglish-kyw (Harness Т6, вариант «а»): откат рабочего дерева одной командой
+# к снапшоту scripts/mttr-snapshot. WIP на момент снапшота возвращается байт-в-байт,
+# повреждения прогона (правки tracked + untracked-мусор) стираются.
+set -e
+[ -f .mttr/good.tree ] || { echo >&2 "mttr-restore: нет .mttr/good.tree — сначала scripts/mttr-snapshot"; exit 1; }
+git read-tree --reset -u "$(cat .mttr/good.tree)"
+git clean -fdq
+git read-tree "$(cat .mttr/index.tree)"
+echo "mttr-restore: дерево восстановлено к $(cat .mttr/good.tree) (index: $(cat .mttr/index.tree))"

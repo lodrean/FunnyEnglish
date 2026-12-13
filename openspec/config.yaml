@@ -13,7 +13,9 @@ context: |
   S3-хранилище (dev MinIO / prod российский S3+CDN), admin-web React+TS+MUI v6 (Vitest+Playwright).
 
   Конвенции: задачи в bd (beads), НЕ markdown-TODO; память проекта — memory.md (читать первой);
-  семантический поиск — Serena MCP; дизайн-система Playful Coach v1.1 (.docs/design-system/tokens.json).
+  семантический поиск — Serena MCP; дизайн-система — docs/DESIGN_SYSTEM_SPEC.md v3.3.0
+  (канонические токены v1.3.1 — .docs/design-system/tokens.json; макеты 9 экранов «Путь спикера» —
+  docs/design/redesign-speaker-path-v1/).
   Спеки версионируются (Version в заголовке + ченджлог) и ревьюятся до реализации — см. AGENTS.md правило 5.
 
   Действующие спеки: docs/prd/SPEAKING-TRAINER-001.prd.md, docs/SPEAKING_TRAINER_SPEC_PART{1,2,3}.md,

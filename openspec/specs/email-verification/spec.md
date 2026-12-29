@@ -1,5 +1,7 @@
 # email-verification Specification
 
+> **Version: 1.0 (2026-08-05)** — initial: канонизация текущего поведения (последний архивированный change `add-email-verification`; заголовок добавлен 2026-12-29 по решению владельца, bd FunnyEnglish-cv8).
+
 ## Purpose
 Подтверждение владения email при регистрации: токены верификации, письма через SMTP, блокировка login для неподтверждённых пользователей, UI-состояния клиента. Управляется флагом `EMAIL_VERIFICATION_ENABLED` (при `false` поведение системы идентично текущему).
 ## Requirements

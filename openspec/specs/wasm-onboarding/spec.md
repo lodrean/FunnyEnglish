@@ -1,5 +1,7 @@
 # wasm-onboarding Specification
 
+> **Version: 1.0 (2026-09-12)** — initial: канонизация текущего поведения (последний архивированный change `add-speaker-path-redesign-v2`; заголовок добавлен 2026-12-29 по решению владельца, bd FunnyEnglish-cv8).
+
 ## Purpose
 Онбординг на WASM (canvas-only): иллюстрации слайдов — живые превью продукта, собранные
 только из векторных ассетов дизайн-системы (`SpeakingIcons` ImageVector'ы, Canvas), без

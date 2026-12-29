@@ -1,5 +1,7 @@
 # admin-login Specification
 
+> **Version: 1.0 (2026-08-05)** — initial: канонизация текущего поведения (последний архивированный change `fix-mvp-acceptance`; заголовок добавлен 2026-12-29 по решению владельца, bd FunnyEnglish-cv8).
+
 ## Purpose
 TBD - created by archiving change fix-mvp-acceptance. Update Purpose after archive.
 ## Requirements

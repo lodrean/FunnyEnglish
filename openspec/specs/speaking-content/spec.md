@@ -1,5 +1,7 @@
 # speaking-content Specification
 
+> **Version: 1.0 (2026-08-30)** — initial: канонизация текущего поведения (последний архивированный change `add-video-transcript-highlight`; заголовок добавлен 2026-12-29 по решению владельца, bd FunnyEnglish-cv8).
+
 ## Purpose
 Контентная модель speaking-тренажёра (libraries → topics → videos/speaking_questions) и её выдача: публичная для гостей и CRUD для администратора. Детали реализации — `docs/SPEAKING_TRAINER_SPEC_PART1.md` v1.0.
 

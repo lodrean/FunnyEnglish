@@ -1,5 +1,7 @@
 # client-logging Specification
 
+> **Version: 1.0 (2026-08-05)** — initial: канонизация текущего поведения (последний архивированный change `add-client-logging`; заголовок добавлен 2026-12-29 по решению владельца, bd FunnyEnglish-cv8).
+
 ## Purpose
 Сквозной сбор диагностических логов: клиентские приложения (Android/desktop/WASM/admin-web)
 отправляют записи уровня WARN/ERROR на backend, backend хранит их в БД и отдаёт администратору

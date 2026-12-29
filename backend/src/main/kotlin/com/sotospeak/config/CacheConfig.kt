@@ -1,10 +1,13 @@
 package com.sotospeak.config
 
 import com.github.benmanes.caffeine.cache.Caffeine
+import com.sotospeak.service.MediaUrlService
+import org.springframework.cache.Cache
 import org.springframework.cache.CacheManager
 import org.springframework.cache.annotation.CacheEvict
 import org.springframework.cache.annotation.EnableCaching
 import org.springframework.cache.caffeine.CaffeineCacheManager
+import org.springframework.cache.support.NoOpCache
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import java.util.concurrent.TimeUnit
@@ -13,6 +16,15 @@ import java.util.concurrent.TimeUnit
 const val SPEAKING_PUBLIC_LIBRARIES = "speakingPublicLibraries"
 const val SPEAKING_PUBLIC_TOPICS = "speakingPublicTopics"
 const val SPEAKING_PUBLIC_TOPIC_DETAILS = "speakingPublicTopicDetails"
+
+/**
+ * Кэши, в значениях которых лежат абсолютные media-URL (MediaUrlService.normalize в DTO).
+ * Пока база media-URL зависит от Host запроса (bd FunnyEnglish-0d5), они не используются.
+ */
+val MEDIA_URL_CACHES: Set<String> = setOf(
+    "categories", "tests", "testDetails",
+    SPEAKING_PUBLIC_LIBRARIES, SPEAKING_PUBLIC_TOPICS, SPEAKING_PUBLIC_TOPIC_DETAILS
+)
 
 /**
  * Инвалидация публичного speaking-кэша: любые admin-мутации контента
@@ -32,8 +44,8 @@ annotation class EvictSpeakingPublicCache
 class CacheConfig {
 
     @Bean
-    fun cacheManager(): CacheManager {
-        return CaffeineCacheManager().apply {
+    fun cacheManager(mediaUrls: MediaUrlService): CacheManager {
+        val manager = CaffeineCacheManager().apply {
             // Configure individual caches
             registerCache("categories", buildCache(100, 1, TimeUnit.HOURS))
             registerCache("tests", buildCache(200, 30, TimeUnit.MINUTES))
@@ -48,6 +60,15 @@ class CacheConfig {
                 SPEAKING_PUBLIC_TOPIC_DETAILS,
                 buildCache(maxSize = 2000, duration = 10, unit = TimeUnit.MINUTES)
             )
+        }
+        // bd FunnyEnglish-0d5: пока база media-URL зависит от Host запроса, кэши с абсолютными URL
+        // идут в обход — иначе первый обратившийся «замораживает» свой хост для всех до конца TTL.
+        if (!mediaUrls.rewritesHost) {
+            return manager
+        }
+        return object : CacheManager by manager {
+            override fun getCache(name: String): Cache? =
+                if (name in MEDIA_URL_CACHES) NoOpCache(name) else manager.getCache(name)
         }
     }
 

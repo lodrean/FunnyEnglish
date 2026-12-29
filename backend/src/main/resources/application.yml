@@ -93,6 +93,10 @@ app:
   s3:
     endpoint: ${S3_ENDPOINT:http://localhost:9000}
     public-url: ${S3_PUBLIC_URL:${S3_ENDPOINT:http://localhost:9000}}
+    # bd FunnyEnglish-0d5: хост media-URL брать из Host-заголовка запроса — для dev/staging (в prod не включать).
+    # Allowlist обязателен: через запятую; «префикс.*» — одна числовая метка (192.168.1.*).
+    public-url-follows-request-host: ${S3_PUBLIC_URL_FOLLOW_HOST:false}
+    public-host-allowlist: ${S3_PUBLIC_HOST_ALLOWLIST:}
     access-key: ${S3_ACCESS_KEY:} # REQUIRED: set via env variable (no default — security)
     secret-key: ${S3_SECRET_KEY:} # REQUIRED: set via env variable (no default — security)
     bucket: ${S3_BUCKET:sotospeak}

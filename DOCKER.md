@@ -107,6 +107,8 @@ Backend настраивается через env-переменные:
 | `S3_ACCESS_KEY` / `S3_SECRET_KEY` | Ключи доступа (обязательны, дефолта нет) | — |
 | `S3_BUCKET` | Имя бакета | `sotospeak` |
 | `S3_PUBLIC_URL` | Публичный URL медиа (обычно CDN-домен перед бакетом) | `S3_ENDPOINT` |
+| `S3_PUBLIC_URL_FOLLOW_HOST` | `true` — хост `S3_PUBLIC_URL` подменяется хостом из Host-запроса (bd FunnyEnglish-0d5); только dev/staging | `false` |
+| `S3_PUBLIC_HOST_ALLOWLIST` | Хосты, которым разрешена подмена: через запятую, `префикс.*` = одна числовая метка; без списка подмена не работает | — |
 
 **Дефолт — MinIO** в compose-стеке (dev: `docker-compose.yml`, prod: `docker-compose.prod.yml`),
 наружу не проброшен — публикация файлов идёт через Caddy по `MEDIA_HOST` (`S3_PUBLIC_URL`).
@@ -123,6 +125,14 @@ S3_PUBLIC_URL=https://cdn.yourdomain.com/sotospeak
 
 `S3_PUBLIC_URL` важен (BUG-004): backend отдаёт клиентам именно публичные URL,
 доступные с устройств, а не внутренний endpoint контейнера.
+
+**Один backend на несколько аудиторий** (bd FunnyEnglish-0d5, только dev/staging): при
+`S3_PUBLIC_URL_FOLLOW_HOST=true` хост медиа-базы берётся из Host-заголовка запроса, если он есть в
+`S3_PUBLIC_HOST_ALLOWLIST`: браузер на `localhost` получает `http://localhost:9000/...`,
+Android-эмулятор — `http://10.0.2.2:9000/...`, телефон в LAN — `http://192.168.1.N:9000/...`.
+Схема, порт и путь берутся из `S3_PUBLIC_URL`; хост вне allowlist — как раньше. Кэши, хранящие
+абсолютные медиа-URL, в этом режиме отключены. В prod не включать: там `S3_PUBLIC_URL` — внешний
+адрес (CDN/Caddy), не зависящий от того, как клиент обратился к API.
 
 **Лимиты загрузки:** practice-аудио ≤ 5 МБ (валидация в backend);
 видео — до **200 МБ** (`client_max_body_size 200m` в `docker/nginx.conf` +

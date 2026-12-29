@@ -76,6 +76,11 @@ docker compose up -d backend    # пересоздать backend с новым e
 > Старые записи в БД с `localhost`/внутренними URL нормализуются на лету (фикс BUG-004),
 > но новые загрузки возьмут `S3_PUBLIC_URL` сразу.
 
+> Альтернатива — один адрес на всех (bd FunnyEnglish-0d5): `S3_PUBLIC_URL=http://localhost:9000/sotospeak`,
+> `S3_PUBLIC_URL_FOLLOW_HOST=true`, `S3_PUBLIC_HOST_ALLOWLIST=localhost,127.0.0.1,10.0.2.2,192.168.1.*`
+> (звёздочка — одна числовая метка; подсеть свою). Тогда браузер, эмулятор и телефон в LAN получают
+> от одного backend каждый свой адрес; применяется тот же `docker compose up -d backend`.
+
 ### 1.5. Проверка доступности с другого устройства
 
 С телефона/ноутбука в той же сети:

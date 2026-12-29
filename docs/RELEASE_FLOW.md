@@ -42,6 +42,8 @@ Prod-стек включает **Caddy** (`docker/Caddyfile`) — единств
   (готовые примеры endpoint'ов — в `docker/.env.example`).
 - `S3_PUBLIC_URL` — публичный URL медиа (обычно CDN-домен перед бакетом, напр. `https://cdn.yourdomain.com/sotospeak`);
   backend отдаёт его клиентам в `videoUrl`/`subtitleUrl`/`audioUrl` (BUG-004).
+- `S3_PUBLIC_URL_FOLLOW_HOST` / `S3_PUBLIC_HOST_ALLOWLIST` — подмена хоста медиа по Host-запросу (bd FunnyEnglish-0d5):
+  только для dev/staging, в prod не задавать (дефолт `false`).
 - Лимиты: видео до **200 МБ** (nginx `client_max_body_size 200m` + `multipart.max-file-size=200MB`),
   practice-аудио ≤ 5 МБ (валидация в backend).
 

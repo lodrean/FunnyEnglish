@@ -60,8 +60,9 @@ fs.mkdirSync(shotsDir, { recursive: true });
   const Y = 648;
   let crashed = false;
   const fatalCheck = (label) => {
-    const fatal = errors.filter((e) =>
-      /RuntimeError|array element|out of bounds|wasm-function|Aborted/i.test(e),
+    // №148: net::ERR_ABORTED оборванного fetch (API недоступен) — не краш; сигнатуры ищем только в pageerror/console.
+    const fatal = errors.filter(
+      (e) => !e.startsWith('[requestfailed]') && /RuntimeError|array element|out of bounds|wasm-function/i.test(e),
     );
     if (fatal.length) {
       crashed = true;

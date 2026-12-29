@@ -136,3 +136,6 @@ temp_*.js
 
 # MTTR-снапшоты (scripts/mttr-snapshot, bd FunnyEnglish-kyw)
 /.mttr/
+
+# Локальные планы сессий ZCode (скиллы .zcode/skills — в репозитории)
+/.zcode/plans/

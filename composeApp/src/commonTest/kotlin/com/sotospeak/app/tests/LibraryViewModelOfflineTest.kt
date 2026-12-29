@@ -34,8 +34,15 @@ import kotlin.test.assertTrue
 @OptIn(ExperimentalCoroutinesApi::class)
 class LibraryViewModelOfflineTest {
 
+    private companion object {
+        var instances = 0
+    }
+
     private val dispatcher = StandardTestDispatcher()
-    private val settings = Settings("test_offline_${Clock.System.now().toEpochMilliseconds()}")
+
+    // Settings(name) на desktop — общий на процесс узел Preferences, а JUnit создаёт новый экземпляр
+    // класса на каждый тест: имя из одних миллисекунд даёт двум тестам один узел (bd FunnyEnglish-b75).
+    private val settings = Settings("test_offline_${Clock.System.now().toEpochMilliseconds()}_${instances++}")
 
     private class FakeSpeakingApi : SpeakingApi {
         var fail: Boolean = true
@@ -78,6 +85,7 @@ class LibraryViewModelOfflineTest {
     @AfterTest
     fun teardown() {
         Dispatchers.resetMain()
+        settings.clear()
     }
 
     private fun primeCache() {

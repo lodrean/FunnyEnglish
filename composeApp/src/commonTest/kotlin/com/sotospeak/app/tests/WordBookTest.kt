@@ -3,6 +3,7 @@ package com.sotospeak.app.tests
 import com.sotospeak.app.storage.WordBook
 import com.sotospeak.shared.platform.Settings
 import kotlinx.datetime.Clock
+import kotlin.test.AfterTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -14,9 +15,20 @@ import kotlin.test.assertTrue
  */
 class WordBookTest {
 
-    private val settingsName = "test_wordbook_${Clock.System.now().toEpochMilliseconds()}"
+    private companion object {
+        var instances = 0
+    }
+
+    // Settings(name) на desktop — общий на процесс узел Preferences, а JUnit создаёт новый экземпляр
+    // класса на каждый тест: имя из одних миллисекунд даёт двум тестам один узел (bd FunnyEnglish-b75).
+    private val settingsName = "test_wordbook_${Clock.System.now().toEpochMilliseconds()}_${instances++}"
 
     private fun newBook() = WordBook(Settings(settingsName))
+
+    @AfterTest
+    fun clearSettings() {
+        Settings(settingsName).clear()
+    }
 
     @Test
     fun addNormalizesAndDeduplicates() {
